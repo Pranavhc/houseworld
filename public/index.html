@@ -7,9 +7,21 @@
     <meta name="description" content="Tune into live house radio around the world." />
     <title>House World</title>
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="stylesheet" href="/styles.css?v=27" />
+    <link rel="stylesheet" href="/styles.css?v=32" />
   </head>
   <body>
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-content">
+        <div class="loading-orb" aria-hidden="true">
+          <div class="orb-ring"></div>
+          <div class="orb-ring"></div>
+          <div class="orb-ring"></div>
+          <div class="orb-core"></div>
+        </div>
+        <p class="loading-text">TUNING THE WORLD</p>
+        <p class="loading-subtext">Scanning frequencies...</p>
+      </div>
+    </div>
     <div class="ambient-field" id="ambient-field" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <main class="dashboard">
@@ -42,9 +54,9 @@
             type="button"
             aria-haspopup="dialog"
             aria-controls="station-directory"
-          >Browse stations</button>
+          >Stations</button>
         </div>
-        <p class="status"><span></span> <b>LIVE</b><i>·</i> ON AIR</p>
+        <p class="status"><span></span> <b>LIVE</b></p>
       </header>
 
       <section class="globe-wrap" aria-label="Interactive world radio map">

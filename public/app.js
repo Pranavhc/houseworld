@@ -1,5 +1,6 @@
 const elements = {
   globe: document.querySelector("#globe"),
+  loadingScreen: document.querySelector("#loading-screen"),
   themeToggle: document.querySelector("#theme-toggle"),
   clusterMenu: document.querySelector("#station-cluster-menu"),
   clusterCount: document.querySelector("#station-cluster-count"),
@@ -1262,6 +1263,11 @@ async function initialize() {
       })
       .catch(() => {});
   }
+
+  elements.loadingScreen.classList.add("is-hiding");
+  setTimeout(() => {
+    elements.loadingScreen.hidden = true;
+  }, 400);
 }
 
 initialize();
