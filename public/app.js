@@ -1054,6 +1054,13 @@ async function loadCountryBorders() {
   }
 }
 
+function hideLoadingScreen() {
+  elements.loadingScreen.classList.add("is-hiding");
+  setTimeout(() => {
+    elements.loadingScreen.hidden = true;
+  }, 400);
+}
+
 function initGlobe() {
   if (!window.Globe) {
     elements.fallback.textContent = "The globe could not load. Check your connection.";
@@ -1236,17 +1243,22 @@ async function initialize() {
   elements.audio.addEventListener("stalled", handleBuffering);
   elements.audio.addEventListener("error", () => handleStreamFailure(streamGeneration));
 
-  try {
-    stations = await fetchJson("/api/stations");
-    elements.stationTotal.textContent = `${stations.length.toLocaleString()} LIVE STATIONS`;
-    populateStationDirectory();
-    renderSavedStations();
-    initGlobe();
-    if (!stations.length) announce("No live stations were found. Try again shortly.");
-  } catch {
-    elements.fallback.textContent = "Radio data is unavailable. Try again shortly.";
-    announce("Radio data is unavailable.");
-  }
+  initGlobe();
+  hideLoadingScreen();
+
+  fetchJson("/api/stations")
+    .then((data) => {
+      stations = data;
+      elements.stationTotal.textContent = `${stations.length.toLocaleString()} LIVE STATIONS`;
+      populateStationDirectory();
+      renderSavedStations();
+      applyStationDensity();
+      if (!stations.length) announce("No live stations were found. Try again shortly.");
+    })
+    .catch(() => {
+      elements.fallback.textContent = "Radio data is unavailable. Try again shortly.";
+      announce("Radio data is unavailable.");
+    });
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker
@@ -1263,11 +1275,6 @@ async function initialize() {
       })
       .catch(() => {});
   }
-
-  elements.loadingScreen.classList.add("is-hiding");
-  setTimeout(() => {
-    elements.loadingScreen.hidden = true;
-  }, 400);
 }
 
 initialize();

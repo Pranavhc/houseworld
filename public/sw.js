@@ -1,8 +1,8 @@
-const CACHE = "house-world-v48";
+const CACHE = "house-world-v50";
 const shell = [
   "/",
-  "/styles.css?v=32",
-  "/app.js?v=34",
+  "/styles.css?v=33",
+  "/app.js?v=35",
   "/vendor/three.min.js",
   "/vendor/vanta.net.min.js",
   "/vendor/gsap.min.js",
