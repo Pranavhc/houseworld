@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050607" />
+    <meta name="description" content="Tune into live house radio around the world." />
+    <title>House World</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css?v=27" />
+  </head>
+  <body>
+    <div class="ambient-field" id="ambient-field" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="dashboard">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="House World home">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span class="brand-copy">
+            <strong>HOUSE<span>WORLD</span></strong>
+            <small>LIVE RADIO ATLAS</small>
+          </span>
+        </a>
+        <div class="topbar-center" aria-hidden="true">
+          <span>GLOBAL FREQUENCY</span>
+          <span class="topbar-rule"></span>
+          <span id="station-total">SCANNING SIGNALS</span>
+        </div>
+        <div class="topbar-actions">
+          <a class="legal-link" href="/privacy.html">Privacy</a>
+          <a class="legal-link" href="/legal.html">Terms</a>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Switch to light mode"
+            title="Switch to light mode"
+          ><span aria-hidden="true">☼</span></button>
+          <button
+            class="directory-trigger"
+            id="directory-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="station-directory"
+          >Browse stations</button>
+        </div>
+        <p class="status"><span></span> <b>LIVE</b><i>·</i> ON AIR</p>
+      </header>
+
+      <section class="globe-wrap" aria-label="Interactive world radio map">
+        <div id="globe"></div>
+        <div class="globe-fallback" id="globe-fallback">
+          <span class="fallback-orbit"></span>
+          <p>Finding the frequency...</p>
+        </div>
+        <div class="globe-caption" aria-hidden="true">
+          <span class="caption-dot"></span>
+          <span>SPIN TO EXPLORE</span>
+          <span class="caption-divider">/</span>
+          <span>TAP A SIGNAL TO TUNE</span>
+        </div>
+        <div class="globe-scale" aria-hidden="true"><span>01</span><i></i><span>WORLDWIDE</span></div>
+        <div
+          class="station-cluster-menu"
+          id="station-cluster-menu"
+          role="dialog"
+          aria-label="Stations at this location"
+          hidden
+        >
+          <div class="station-cluster-header">
+            <div>
+              <p class="station-cluster-kicker">LOCAL FREQUENCY</p>
+              <p class="station-cluster-count" id="station-cluster-count"></p>
+            </div>
+            <button
+              class="station-cluster-close"
+              id="station-cluster-close"
+              type="button"
+              aria-label="Close station list"
+            >×</button>
+          </div>
+          <div class="station-cluster-list" id="station-cluster-list"></div>
+        </div>
+      </section>
+
+      <section class="player">
+        <div class="player-kicker">
+          <span class="live-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="player-state">TUNED TO THE WORLD</span>
+          <span class="player-kicker-line"></span>
+          <span class="signal-coordinate" id="signal-coordinate">—</span>
+        </div>
+        <div class="station-heading">
+          <p class="eyebrow" id="station-location">TUNE INTO THE WORLD</p>
+          <h1 id="station-name">Choose a point</h1>
+          <p class="local-time"><span class="time-dot"></span><span id="local-time">Where will you land?</span></p>
+        </div>
+
+        <div class="track">
+          <div class="track-copy">
+            <p class="track-label"><span>NOW PLAYING</span><span class="track-live">LIVE FEED</span></p>
+            <p id="track-title">Waiting for a station...</p>
+          </div>
+          <a
+            id="who-knows"
+            class="text-link"
+            href="https://www.google.com/search?q=identify+song"
+            target="_blank"
+            rel="noreferrer"
+            hidden
+          >Who knows this?</a>
+        </div>
+
+        <div class="actions">
+          <button class="tune-button" id="tune-button" type="button">
+            <span class="tune-disc" aria-hidden="true"><i></i></span>
+            <span class="tune-label">RANDOM TUNE</span>
+            <span class="tune-icon" aria-hidden="true">↗</span>
+          </button>
+          <button class="locate-button" id="locate-button" type="button" disabled>
+            Locate live
+          </button>
+          <button class="secondary-button" id="save-button" type="button" disabled>
+            Save
+          </button>
+          <div class="volume-control">
+            <label for="volume-slider">VOL</label>
+            <input
+              id="volume-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.7"
+              aria-label="Volume"
+            />
+            <output id="volume-value" for="volume-slider">70%</output>
+          </div>
+        </div>
+
+        <p class="notice" id="notice" aria-hidden="true"></p>
+        <div class="playback-recovery" id="playback-recovery" hidden>
+          <button class="recovery-button" id="retry-station" type="button">Retry station</button>
+          <button class="recovery-button recovery-button-secondary" id="next-station" type="button">
+            Try another station
+          </button>
+        </div>
+      </section>
+
+      <details class="saved-stations" id="saved-stations">
+        <summary class="saved-summary">
+          <span class="saved-symbol" aria-hidden="true">♪</span>
+          <span class="saved-summary-copy">
+            <span class="saved-label">YOUR FREQUENCIES</span>
+            <span class="saved-summary-current" id="saved-summary-current">Save stations to revisit them</span>
+          </span>
+          <span class="saved-count" id="saved-count" aria-label="0 saved">00</span>
+          <span class="saved-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="saved-list" id="saved-list">
+          <p class="saved-empty">Save a station from the player to build your list.</p>
+        </div>
+      </details>
+      <dialog class="station-directory" id="station-directory" aria-labelledby="directory-title">
+        <div class="directory-header">
+          <div>
+            <p class="directory-kicker">LIVE RADIO ATLAS</p>
+            <h2 id="directory-title">Browse stations</h2>
+          </div>
+          <button
+            class="directory-close"
+            id="directory-close"
+            type="button"
+            aria-label="Close station directory"
+          >×</button>
+        </div>
+        <div class="directory-filters">
+          <div class="directory-field">
+            <label for="directory-search">Search name, city, or country</label>
+            <input
+              id="directory-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Try a station or place"
+            />
+          </div>
+          <div class="directory-field">
+            <label id="directory-country-label" for="directory-country">Browse by country</label>
+            <div class="country-picker">
+              <button
+                class="country-picker-trigger"
+                id="directory-country"
+                type="button"
+                role="combobox"
+                aria-labelledby="directory-country-label directory-country-value"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="directory-country-options"
+              >
+                <span id="directory-country-value">All countries</span>
+                <span class="country-picker-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div
+                class="country-picker-menu"
+                id="directory-country-options"
+                role="listbox"
+                aria-labelledby="directory-country-label"
+                hidden
+              ></div>
+            </div>
+          </div>
+        </div>
+        <p class="directory-results" id="directory-results" role="status" aria-live="polite">
+          Choose a country or search for a station.
+        </p>
+        <div class="directory-list" id="directory-list"></div>
+        <footer class="directory-footer">
+          <span>Third-party broadcasts remain the property of their owners.</span>
+          <nav aria-label="Legal links">
+            <a href="/privacy.html">Privacy</a>
+            <a href="/legal.html">Terms & rights</a>
+          </nav>
+        </footer>
+      </dialog>
+      <footer class="dashboard-foot" aria-hidden="true">
+        <span>NO ALGORITHM. JUST THE AIRWAVES.</span>
+        <span>HW / <b>001</b></span>
+      </footer>
+      <div class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <audio id="audio" preload="none"></audio>
+    <script src="/vendor/three.min.js"></script>
+    <script src="/vendor/vanta.net.min.js"></script>
+    <script src="/vendor/gsap.min.js"></script>
+    <script src="/vendor/globe.gl.min.js"></script>
+    <script src="/vendor/topojson-client.min.js"></script>
+    <script type="module" src="/app.js?v=34"></script>
+  </body>
+</html>

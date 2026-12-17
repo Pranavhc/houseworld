@@ -1,0 +1,19 @@
+{
+  "name": "house-world",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A globe of live house radio.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "geo-tz": "^8.1.11",
+    "ipaddr.js": "^2.5.0"
+  }
+}
